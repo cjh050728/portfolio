@@ -189,7 +189,7 @@ window.PORTFOLIO_SEED = [
     "summary": "매일 아침 카톡으로 오는 나만의 AI 비서",
     "description": "바이브코딩 수업 실습 5 '나 대신 챙겨 주는 AI 비서'예요. GitHub Actions가 정해진 시간에 정보를 가져오고, AI가 판단해서 카톡 '나에게 보내기'로 알려 줘요.",
     "period": "2026년 11월",
-    "status": "작성 필요",
+    "status": "완료",
     "category": "AI 서비스",
     "stack": [
       "GitHub Actions",
@@ -220,12 +220,22 @@ window.PORTFOLIO_SEED = [
     ],
     "features": [
       {
-        "name": "아침 8시 자동 알림",
-        "desc": "날씨, 오늘 캘린더 일정, 응원 메시지를 카톡으로 보내요.",
-        "img": ""
+        "name": "일정이 없는 날",
+        "desc": "날씨, 강수확률, 미세먼지와 옷차림을 알려 주고, 일정이 없으면 그날에 맞는 응원 한마디를 보내요.",
+        "img": "assets/my-day-ai/f-free.jpg"
+      },
+      {
+        "name": "약속이 있는 날",
+        "desc": "캘린더 일정을 시간과 함께 읽고, 응원 메시지 안에 그 일정을 넣어서 말해 줘요.",
+        "img": "assets/my-day-ai/f-plan.jpg"
+      },
+      {
+        "name": "일정이 많은 날",
+        "desc": "일정 여러 개를 시간순으로 정리하고, 바쁜 날에 맞는 메시지를 보내요.",
+        "img": "assets/my-day-ai/f-busy.jpg"
       }
     ],
-    "result": "",
+    "result": "카톡 '나에게 보내기'로 날씨 + 오늘 일정 + 응원 메시지가 실제로 오는 것을 확인했어요.",
     "tests": "",
     "solved": "",
     "learned": "기획은 기능을 더하는 것보다 빼는 게 더 어렵다는 걸 배웠어요. 이미 다른 앱이 해 주는 것은 빼고, 매일 아침 정말 필요한 것만 남겼어요.",
@@ -233,7 +243,7 @@ window.PORTFOLIO_SEED = [
     "demo": "",
     "repo": "",
     "readme": "",
-    "demoNote": "카톡으로 오는 알림이라 웹 데모는 없어요. 저장소 주소나 카톡 캡처를 추가해 주세요.",
+    "demoNote": "카톡으로 오는 알림이라 웹 데모는 없어요. 위 기능 사진이 실제로 받은 카톡이에요.",
     "cover": "",
     "screenshots": [],
     "date": "2026-11-11"
@@ -464,22 +474,22 @@ window.PORTFOLIO_SEED = [
       {
         "name": "맛집·숨은장소·꿀팁 화면",
         "desc": "홈, 맛집, 숨은장소, 꿀팁, 저장 화면으로 나눠 보여 줘요.",
-        "img": ""
+        "img": "assets/campus-zip/f-home.jpg"
       },
       {
         "name": "거르기·정렬·검색",
         "desc": "구역, 음식 종류, 혼밥 가능 여부로 거르고 정렬하고 검색해요.",
-        "img": ""
+        "img": "assets/campus-zip/f-filter.jpg"
       },
       {
         "name": "오늘 뭐 먹지",
         "desc": "맛집 하나를 뽑아 줘요.",
-        "img": ""
+        "img": "assets/campus-zip/f-pick.jpg"
       },
       {
         "name": "저장",
         "desc": "마음에 드는 곳을 이 브라우저에 저장해요.",
-        "img": ""
+        "img": "assets/campus-zip/f-saved.jpg"
       }
     ],
     "result": "맛집 109곳, 숨은장소 96곳, 생활꿀팁 62개를 담은 사이트 배포",
@@ -523,17 +533,17 @@ window.PORTFOLIO_SEED = [
       {
         "name": "10문항 선택형 테스트",
         "desc": "장면마다 A/B 중 더 나다운 쪽을 골라요. 이전 장면으로 돌아갈 수 있어요.",
-        "img": ""
+        "img": "assets/campus-genre/f-test.jpg"
       },
       {
         "name": "영화 포스터 결과",
         "desc": "8가지 장르: 스무 살의 시간표, 조장: 더 비기닝, 썸 그리고 1교시, 과방 사람들 시즌 3, 창가 자리의 오후, 계획표는 거짓말하지 않는다, 새벽 2시의 플레이리스트, 23:59",
-        "img": ""
+        "img": "assets/campus-genre/f-poster.jpg"
       },
       {
         "name": "포스터 이미지 저장 · 공유",
         "desc": "결과를 이미지로 저장하고, 친구에게 테스트를 공유해요.",
-        "img": ""
+        "img": "assets/campus-genre/f-save.jpg"
       }
     ],
     "result": "GitHub Pages로 배포해 링크로 바로 해 볼 수 있는 테스트",
