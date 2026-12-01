@@ -249,3 +249,7 @@ footer .btn{background:#ffffff10;border-color:#ffffff33;color:#fff}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 .mini .gen b{font-size:16px;padding:0 8px}
 .mini .gen::before{inset:6px}
+.feat .im{aspect-ratio:4/3}
+.feat .im img{object-position:top}
+.shots{grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr))}
+.shots img{aspect-ratio:9/16;object-fit:cover;object-position:top;width:100%}

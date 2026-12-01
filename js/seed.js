@@ -73,27 +73,27 @@ window.PORTFOLIO_SEED = [
       {
         "name": "AI 질문 (글·사진)",
         "desc": "상황을 글이나 사진으로 물으면 해결 방법, 단계, 주의할 점, 바로 쓰는 현지어 표현을 줘요. 이어서 질문할 수 있어요.",
-        "img": ""
+        "img": "assets/localmate/answer.jpg"
       },
       {
         "name": "표현 카드",
         "desc": "표현마다 듣기, 크게 보기(직원에게 화면 보여 주기), 저장 버튼이 있고 상대가 할 법한 대답도 함께 보여 줘요.",
-        "img": ""
+        "img": "assets/localmate/phrases-card.jpg"
       },
       {
         "name": "영어 연습",
         "desc": "내 영어 문장을 자연스럽게 고치거나, 한국어로 하고 싶은 말을 현지 표현으로 바꿔 줘요.",
-        "img": ""
+        "img": "assets/localmate/practice-result.jpg"
       },
       {
         "name": "생활 정보",
         "desc": "교통·마트·식당·세탁·숙소·결제·긴급 등 미국 생활 가이드 22개와 검색, 출처를 붙인 지역 최신 정보 찾기.",
-        "img": ""
+        "img": "assets/localmate/guide.jpg"
       },
       {
         "name": "보관함·질문 기록",
         "desc": "검색, 카테고리 필터, 삭제와 실행취소. 이 기기(localStorage)에만 저장돼요.",
-        "img": ""
+        "img": "assets/localmate/saved.jpg"
       }
     ],
     "result": "Vercel에 배포해서 실제 AI 모드로 동작 확인 (gemini-3.5-flash, 질문 답변 약 9초)",
@@ -104,9 +104,38 @@ window.PORTFOLIO_SEED = [
     "demo": "https://localmate-gamma.vercel.app",
     "repo": "",
     "readme": "",
-    "demoNote": "아직 완성 전이에요. 실제 AI로 답변하는 배포 버전이에요.",
-    "cover": "",
-    "screenshots": [],
+    "demoNote": "아직 완성 전이지만, 실제 AI(Gemini)로 답변하는 배포 버전이에요.",
+    "cover": "assets/localmate/cover.jpg",
+    "screenshots": [
+      {
+        "src": "assets/localmate/home.jpg",
+        "caption": "홈 — 주요 기능 4개와 생활 카테고리"
+      },
+      {
+        "src": "assets/localmate/ask.jpg",
+        "caption": "AI에게 질문하기 — 글이나 사진으로 질문"
+      },
+      {
+        "src": "assets/localmate/answer.jpg",
+        "caption": "AI 답변 — 상황 이해와 해결 방법"
+      },
+      {
+        "src": "assets/localmate/phrases.jpg",
+        "caption": "주의할 점과 바로 쓰는 영어 표현"
+      },
+      {
+        "src": "assets/localmate/practice.jpg",
+        "caption": "영어 연습 — 문장 교정과 설명"
+      },
+      {
+        "src": "assets/localmate/guide.jpg",
+        "caption": "생활 정보 — 팁은 얼마나 줘야 할까?"
+      },
+      {
+        "src": "assets/localmate/saved.jpg",
+        "caption": "보관함 — 저장한 답변과 생활 정보"
+      }
+    ],
     "date": "2026-11-25"
   },
   {
