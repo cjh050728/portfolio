@@ -49,7 +49,8 @@
     }
     return {
       ready,
-      list: () => projects.slice(),
+      // 최근 작업 날짜(date) 순서로. 날짜가 없으면 마지막 수정 시각으로 정렬해요.
+      list: () => projects.slice().sort((a, b) => String(b.date || b.updatedAt || "").localeCompare(String(a.date || a.updatedAt || ""))),
       get: (id) => projects.find((p) => p.id === id) || null,
       async save(p) {
         const i = projects.findIndex((x) => x.id === p.id);

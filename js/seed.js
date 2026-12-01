@@ -106,7 +106,137 @@ window.PORTFOLIO_SEED = [
     "readme": "",
     "demoNote": "아직 완성 전이에요. 실제 AI로 답변하는 배포 버전이에요.",
     "cover": "",
-    "screenshots": []
+    "screenshots": [],
+    "date": "2026-11-25"
+  },
+  {
+    "id": "gyotong",
+    "title": "교통정리",
+    "summary": "교통대 생활, 선배들이 정리 해드림 — 팀 캠퍼스 정보 사이트",
+    "description": "교통대 학생을 위한 캠퍼스 정보 사이트예요. 맛집·숨은장소·생활꿀팁·캠퍼스 지도·교내 버스·학사일정을 한곳에 모았어요. 조원들이 각자 만든 앱의 좋은 점을 하나로 합친 팀 프로젝트예요.",
+    "period": "2026년 11월 (GitHub 업로드 11월 17일)",
+    "status": "완료",
+    "category": "팀 프로젝트",
+    "stack": [
+      "HTML/CSS/JS",
+      "Google Forms·Sheets",
+      "Gemini API",
+      "Cloudflare Workers",
+      "GitHub Pages"
+    ],
+    "aiTools": [],
+    "why": "조원마다 따로 만든 캠퍼스 정보 앱에 각자 좋은 점이 있어서, 하나로 합쳐 한 페이지로 완성하기로 했어요.",
+    "problem": "교통대 학생이 실제로 쓸 수 있는 한 사이트로 정보를 모아야 했어요.",
+    "pain": "",
+    "challenges": "",
+    "constraints": "팀원이 맡은 파일(맛집 지도 등)은 건드리지 않고 내 담당 부분만 고쳐야 함\n학생이 올린 장소가 확인 없이 바로 사이트에 보이면 안 됨\n파일을 고친 뒤 학생들 휴대폰에도 새 파일이 반영돼야 함",
+    "solution": "내 담당 기능을 따로 만들고, 무엇을 어떤 파일에서 바꿨는지 정리 문서(JUHEE_CHANGES.md)로 남겨 팀원이 합치기 쉽게 했어요.",
+    "process": "[내 담당] 넓은 화면 검색창을 누르면 '지금 가장 인기있는 콘텐츠' 1~10위가 펼쳐지게 (조회수 → 추천 수 순, 키보드 ↑↓·Enter·Esc)\n[내 담당] 숨은장소·맛집·생활꿀팁 목록에 ＋ 버튼으로 장소 추가 신청\n[내 담당] 신청 → 구글 폼 응답 시트 → 시트의 '승인' 칸에 O → 사이트가 승인된 줄만 읽어 목록에 보여 줌\n[내 담당] 네이버 지도 공유 글을 통째로 붙여 넣으면 링크와 주소가 자동으로 채워지게\n맛집 데이터는 내가 만든 캠퍼스.zip의 109곳이 맛집 지도에 쓰임\n바뀐 파일마다 버전 숫자를 올려 휴대폰에 새 파일이 반영되게 함",
+    "aiUsage": "사이트 안의 안내 챗봇은 Gemini가 사이트에 있는 정보만 근거로 답해요. API 키는 Cloudflare Workers에만 두고 사이트 파일에는 넣지 않았어요.",
+    "decisions": "지도 링크는 naver.me / map.naver.com 링크만 받도록 했어요.\n아무 장소나 바로 올라오지 않게 관리자 승인을 거치게 했어요.\n팀원 담당 파일에서 고쳐야 할 점을 발견하면 직접 고치지 않고 정리 문서에 적어 담당자에게 넘겼어요.",
+    "prompts": [
+      {
+        "purpose": "사이트 안내 챗봇에게 주는 규칙 (js/chat.js, 팀 기능)",
+        "prompt": "너는 '교통정리(교통대 생활, 선배들이 정리 해드림)' 홈페이지의 안내 챗봇이야. 교통대 학생들이 묻는 말에 한국어로, 친근한 반말이 아닌 부드러운 존댓말(~요)로 답해.\n규칙:\n1. 반드시 아래 [사이트 정보]에 있는 내용만 근거로 답해. 목록에 없는 가게·시설·시간·가격은 지어내지 마.\n3. 보통 3~5곳을 고르고, 각각 왜 맞는지 비고 메모를 근거로 한 줄씩 설명해. 추천인 수가 많은 곳을 우선해.\n4. 정보가 없거나 애매하면 솔직하게 없다고 말하고, 비슷한 대안이나 다시 물어볼 방법을 알려 줘.\n6. 이 홈페이지와 관계없는 요청(숙제 대신 해 주기 등)은 정중히 캠퍼스 정보 질문으로 안내해.\n8. 버스 다음 차·남은 시간, D-day는 직접 계산하지 말고 이미 계산된 값을 그대로 써.",
+        "initial": "",
+        "followup": "",
+        "final": ""
+      }
+    ],
+    "features": [
+      {
+        "name": "웹 검색창 인기 콘텐츠 (내 담당)",
+        "desc": "검색창을 누르면 인기 콘텐츠 1~10위가 펼쳐지고, 글자를 쓰기 시작하면 사라져요.",
+        "img": ""
+      },
+      {
+        "name": "장소 추가 신청 + 관리자 승인 (내 담당)",
+        "desc": "학생이 새 장소를 신청하면 관리자가 시트에서 승인한 것만 사이트에 보여요.",
+        "img": ""
+      },
+      {
+        "name": "맛집 지도",
+        "desc": "캠퍼스.zip 데이터로 만든 지도. 종류별 핀과 필터가 있어요. (팀원 담당)",
+        "img": ""
+      },
+      {
+        "name": "교내 버스 · 학사일정 D-day",
+        "desc": "정류장 지도와 실시간 도착 정보, 학사일정 D-day.",
+        "img": ""
+      },
+      {
+        "name": "AI 안내 챗봇",
+        "desc": "사이트 정보만 근거로 장소를 추천하고, 누르면 그 장소가 열리는 버튼으로 보여 줘요.",
+        "img": ""
+      }
+    ],
+    "result": "맛집·숨은장소·생활꿀팁·캠퍼스 지도·교내 버스·학사일정을 한 사이트로 배포",
+    "tests": "",
+    "solved": "",
+    "learned": "팀 작업에서는 내가 맡은 부분만 고치고, 무엇을 어디서 바꿨는지 문서로 남겨야 합치기 쉽다는 걸 배웠어요.\n학생이 직접 정보를 올리는 기능은 편리한 만큼 확인 절차(관리자 승인)가 꼭 필요해요.",
+    "next": "",
+    "demo": "https://cjh050728.github.io/knut-campus-life/",
+    "repo": "https://github.com/cjh050728/knut-campus-life",
+    "readme": "https://github.com/cjh050728/knut-campus-life#readme",
+    "demoNote": "팀 프로젝트예요. 기능 이름에 '내 담당'이라고 쓴 부분이 주희가 만든 부분이에요.",
+    "cover": "",
+    "screenshots": [],
+    "date": "2026-11-17"
+  },
+  {
+    "id": "my-day-ai",
+    "title": "MY DAY AI",
+    "summary": "매일 아침 카톡으로 오는 나만의 AI 비서",
+    "description": "바이브코딩 수업 실습 5 '나 대신 챙겨 주는 AI 비서'예요. GitHub Actions가 정해진 시간에 정보를 가져오고, AI가 판단해서 카톡 '나에게 보내기'로 알려 줘요.",
+    "period": "2026년 11월",
+    "status": "작성 필요",
+    "category": "AI 서비스",
+    "stack": [
+      "GitHub Actions",
+      "Gemini API",
+      "카카오톡 나에게 보내기"
+    ],
+    "aiTools": [
+      "ChatGPT",
+      "Gemini"
+    ],
+    "why": "바이브코딩 수업 실습 과제였어요.",
+    "problem": "",
+    "pain": "",
+    "challenges": "",
+    "constraints": "GitHub Actions로 정해진 시간에 실행\nAI가 판단한 결과를 카톡 '나에게 보내기'로 알림",
+    "solution": "매일 아침 8시에 날씨 + 오늘 캘린더 일정 + 응원 메시지를 받도록 정했어요.",
+    "process": "GPT가 짜 준 초안(프로젝트명 MY DAY AI)을 수업 조건에 맞게 다듬음",
+    "aiUsage": "",
+    "decisions": "학교 공지 알리미는 필요 없어서 뺐어요.\n수업 알림은 에타가 이미 알려 줘서 뺐어요.\n성경 구절과 영어 단어도 빼고, 꼭 필요한 것만 남겼어요.",
+    "prompts": [
+      {
+        "purpose": "수업 조건에 맞게 AI 비서 기획 다듬기",
+        "prompt": "(요청 요지) 매일 아침 8시에 오늘 날씨와 캘린더 일정을 보고, 오늘 하루를 응원하는 짧은 메시지를 카톡 '나에게 보내기'로 보내 줘.",
+        "initial": "GPT가 'MY DAY AI'라는 이름으로 초안을 짜 줬는데, 학교 공지·수업 알림·성경 구절·영어 단어까지 들어 있었어요.",
+        "followup": "학교 공지 알리미는 필요 없고, 수업은 에타가 이미 알려 주니 빼고, 성경 구절과 영어 단어도 빼 달라고 했어요. 그리고 수업 조건(GitHub Actions + AI 판단 + 카톡)에 맞게 다듬었어요.",
+        "final": "매일 아침 8시에 날씨 + 오늘 일정 + 응원 메시지만 오는 비서로 정리됐어요."
+      }
+    ],
+    "features": [
+      {
+        "name": "아침 8시 자동 알림",
+        "desc": "날씨, 오늘 캘린더 일정, 응원 메시지를 카톡으로 보내요.",
+        "img": ""
+      }
+    ],
+    "result": "",
+    "tests": "",
+    "solved": "",
+    "learned": "기획은 기능을 더하는 것보다 빼는 게 더 어렵다는 걸 배웠어요. 이미 다른 앱이 해 주는 것은 빼고, 매일 아침 정말 필요한 것만 남겼어요.",
+    "next": "",
+    "demo": "",
+    "repo": "",
+    "readme": "",
+    "demoNote": "카톡으로 오는 알림이라 웹 데모는 없어요. 저장소 주소나 카톡 캡처를 추가해 주세요.",
+    "cover": "",
+    "screenshots": [],
+    "date": "2026-11-11"
   },
   {
     "id": "library-loan",
@@ -160,7 +290,62 @@ window.PORTFOLIO_SEED = [
     "readme": "https://github.com/cjh050728/library-loan#readme",
     "demoNote": "처음 열면 파이썬 시스템을 불러오는 데 10초쯤 걸려요.",
     "cover": "",
-    "screenshots": []
+    "screenshots": [],
+    "date": "2026-10-28"
+  },
+  {
+    "id": "classroom-booking",
+    "title": "강의실 예약",
+    "summary": "중간고사 대비 실기 연습 — 예약 규칙을 지키는 강의실 예약 시스템",
+    "description": "강의실과 요일을 골라 예약 현황을 보고, 예약 · 내 예약 확인 · 취소를 할 수 있는 시스템이에요. 규칙 판단은 solution.py의 RoomBooking 클래스가 하고, 웹페이지는 결과만 보여 줘요.",
+    "period": "2026년 10월 (GitHub 업로드 10월 27일)",
+    "status": "완료",
+    "category": "시험·실습",
+    "stack": [
+      "Python",
+      "HTML/CSS/JS",
+      "GitHub Pages"
+    ],
+    "aiTools": [],
+    "why": "바이브코딩 중간고사(실기)를 앞두고, 시험과 같은 형식(solution.py + 그 파일을 쓰는 웹 + GitHub 배포)으로 미리 연습했어요.",
+    "problem": "",
+    "pain": "",
+    "challenges": "",
+    "constraints": "강의실 A101·A102·B201, 월~금, 9시~21시\n한 번에 최대 3시간, 시작 < 끝, 시간은 정수만 (True/False 제외)\n같은 강의실·요일 시간 겹침 불가 (끝나는 시각에 바로 시작은 가능)\n한 사람은 같은 요일 최대 2건 (강의실 합산)",
+    "solution": "규칙 판단은 RoomBooking 클래스가 하고, 웹은 입력값을 그대로 넘겨 결과만 보여 주게 나눴어요.",
+    "process": "RoomBooking 클래스 구현: book, cancel, get_schedule\n웹페이지 4단계: 예약 현황 → 예약 → 내 예약 확인 → 취소\nGitHub Pages로 배포",
+    "aiUsage": "",
+    "decisions": "빈 시간을 누르면 예약 칸에 시간이 자동으로 채워지게 했어요.",
+    "prompts": [],
+    "features": [
+      {
+        "name": "예약 현황",
+        "desc": "강의실과 요일을 고르면 그날 예약 현황이 시간순으로 보여요.",
+        "img": ""
+      },
+      {
+        "name": "예약하기",
+        "desc": "시작·끝 시간과 이름을 넣으면 규칙을 검사해 예약해요.",
+        "img": ""
+      },
+      {
+        "name": "내 예약 확인 · 취소",
+        "desc": "이름으로 내 예약만 보고, 예약한 사람만 취소할 수 있어요.",
+        "img": ""
+      }
+    ],
+    "result": "예약 현황, 예약, 내 예약, 취소 4가지 기능이 배포 링크에서 동작",
+    "tests": "",
+    "solved": "",
+    "learned": "시험 전에 같은 형식으로 미리 배포까지 해 보니 시험 당일에 배포 순서로 헤매지 않을 수 있었어요.\n배포한 뒤 링크를 직접 열어 확인하는 습관이 생겼어요.",
+    "next": "",
+    "demo": "https://cjh050728.github.io/classroom-booking_/",
+    "repo": "https://github.com/cjh050728/classroom-booking_",
+    "readme": "https://github.com/cjh050728/classroom-booking_#readme",
+    "demoNote": "예약은 창이 열려 있는 동안만 기억되고, 새로고침하면 처음 상태로 돌아가요.",
+    "cover": "",
+    "screenshots": [],
+    "date": "2026-10-27"
   },
   {
     "id": "neorangnarang",
@@ -239,80 +424,8 @@ window.PORTFOLIO_SEED = [
     "readme": "https://github.com/cjh050728/neorangnarang#readme",
     "demoNote": "'예시 계정으로 둘러보기'로 가입 없이 결과를 볼 수 있어요. 나랑이(LLM) 설명은 Ollama가 켜진 컴퓨터에서만 나오고, 다른 곳에서는 규칙으로 만든 설명이 대신 나와요.",
     "cover": "",
-    "screenshots": []
-  },
-  {
-    "id": "gyotong",
-    "title": "교통정리",
-    "summary": "교통대 생활, 선배들이 정리 해드림 — 팀 캠퍼스 정보 사이트",
-    "description": "교통대 학생을 위한 캠퍼스 정보 사이트예요. 맛집·숨은장소·생활꿀팁·캠퍼스 지도·교내 버스·학사일정을 한곳에 모았어요. 조원들이 각자 만든 앱의 좋은 점을 하나로 합친 팀 프로젝트예요.",
-    "period": "2026년 11월 (GitHub 업로드 11월 17일)",
-    "status": "완료",
-    "category": "팀 프로젝트",
-    "stack": [
-      "HTML/CSS/JS",
-      "Google Forms·Sheets",
-      "Gemini API",
-      "Cloudflare Workers",
-      "GitHub Pages"
-    ],
-    "aiTools": [],
-    "why": "조원마다 따로 만든 캠퍼스 정보 앱에 각자 좋은 점이 있어서, 하나로 합쳐 한 페이지로 완성하기로 했어요.",
-    "problem": "교통대 학생이 실제로 쓸 수 있는 한 사이트로 정보를 모아야 했어요.",
-    "pain": "",
-    "challenges": "",
-    "constraints": "팀원이 맡은 파일(맛집 지도 등)은 건드리지 않고 내 담당 부분만 고쳐야 함\n학생이 올린 장소가 확인 없이 바로 사이트에 보이면 안 됨\n파일을 고친 뒤 학생들 휴대폰에도 새 파일이 반영돼야 함",
-    "solution": "내 담당 기능을 따로 만들고, 무엇을 어떤 파일에서 바꿨는지 정리 문서(JUHEE_CHANGES.md)로 남겨 팀원이 합치기 쉽게 했어요.",
-    "process": "[내 담당] 넓은 화면 검색창을 누르면 '지금 가장 인기있는 콘텐츠' 1~10위가 펼쳐지게 (조회수 → 추천 수 순, 키보드 ↑↓·Enter·Esc)\n[내 담당] 숨은장소·맛집·생활꿀팁 목록에 ＋ 버튼으로 장소 추가 신청\n[내 담당] 신청 → 구글 폼 응답 시트 → 시트의 '승인' 칸에 O → 사이트가 승인된 줄만 읽어 목록에 보여 줌\n[내 담당] 네이버 지도 공유 글을 통째로 붙여 넣으면 링크와 주소가 자동으로 채워지게\n맛집 데이터는 내가 만든 캠퍼스.zip의 109곳이 맛집 지도에 쓰임\n바뀐 파일마다 버전 숫자를 올려 휴대폰에 새 파일이 반영되게 함",
-    "aiUsage": "사이트 안의 안내 챗봇은 Gemini가 사이트에 있는 정보만 근거로 답해요. API 키는 Cloudflare Workers에만 두고 사이트 파일에는 넣지 않았어요.",
-    "decisions": "지도 링크는 naver.me / map.naver.com 링크만 받도록 했어요.\n아무 장소나 바로 올라오지 않게 관리자 승인을 거치게 했어요.\n팀원 담당 파일에서 고쳐야 할 점을 발견하면 직접 고치지 않고 정리 문서에 적어 담당자에게 넘겼어요.",
-    "prompts": [
-      {
-        "purpose": "사이트 안내 챗봇에게 주는 규칙 (js/chat.js, 팀 기능)",
-        "prompt": "너는 '교통정리(교통대 생활, 선배들이 정리 해드림)' 홈페이지의 안내 챗봇이야. 교통대 학생들이 묻는 말에 한국어로, 친근한 반말이 아닌 부드러운 존댓말(~요)로 답해.\n규칙:\n1. 반드시 아래 [사이트 정보]에 있는 내용만 근거로 답해. 목록에 없는 가게·시설·시간·가격은 지어내지 마.\n3. 보통 3~5곳을 고르고, 각각 왜 맞는지 비고 메모를 근거로 한 줄씩 설명해. 추천인 수가 많은 곳을 우선해.\n4. 정보가 없거나 애매하면 솔직하게 없다고 말하고, 비슷한 대안이나 다시 물어볼 방법을 알려 줘.\n6. 이 홈페이지와 관계없는 요청(숙제 대신 해 주기 등)은 정중히 캠퍼스 정보 질문으로 안내해.\n8. 버스 다음 차·남은 시간, D-day는 직접 계산하지 말고 이미 계산된 값을 그대로 써.",
-        "initial": "",
-        "followup": "",
-        "final": ""
-      }
-    ],
-    "features": [
-      {
-        "name": "웹 검색창 인기 콘텐츠 (내 담당)",
-        "desc": "검색창을 누르면 인기 콘텐츠 1~10위가 펼쳐지고, 글자를 쓰기 시작하면 사라져요.",
-        "img": ""
-      },
-      {
-        "name": "장소 추가 신청 + 관리자 승인 (내 담당)",
-        "desc": "학생이 새 장소를 신청하면 관리자가 시트에서 승인한 것만 사이트에 보여요.",
-        "img": ""
-      },
-      {
-        "name": "맛집 지도",
-        "desc": "캠퍼스.zip 데이터로 만든 지도. 종류별 핀과 필터가 있어요. (팀원 담당)",
-        "img": ""
-      },
-      {
-        "name": "교내 버스 · 학사일정 D-day",
-        "desc": "정류장 지도와 실시간 도착 정보, 학사일정 D-day.",
-        "img": ""
-      },
-      {
-        "name": "AI 안내 챗봇",
-        "desc": "사이트 정보만 근거로 장소를 추천하고, 누르면 그 장소가 열리는 버튼으로 보여 줘요.",
-        "img": ""
-      }
-    ],
-    "result": "맛집·숨은장소·생활꿀팁·캠퍼스 지도·교내 버스·학사일정을 한 사이트로 배포",
-    "tests": "",
-    "solved": "",
-    "learned": "팀 작업에서는 내가 맡은 부분만 고치고, 무엇을 어디서 바꿨는지 문서로 남겨야 합치기 쉽다는 걸 배웠어요.\n학생이 직접 정보를 올리는 기능은 편리한 만큼 확인 절차(관리자 승인)가 꼭 필요해요.",
-    "next": "",
-    "demo": "https://cjh050728.github.io/knut-campus-life/",
-    "repo": "https://github.com/cjh050728/knut-campus-life",
-    "readme": "https://github.com/cjh050728/knut-campus-life#readme",
-    "demoNote": "팀 프로젝트예요. 기능 이름에 '내 담당'이라고 쓴 부분이 주희가 만든 부분이에요.",
-    "cover": "",
-    "screenshots": []
+    "screenshots": [],
+    "date": "2026-10-21"
   },
   {
     "id": "campus-zip",
@@ -372,60 +485,8 @@ window.PORTFOLIO_SEED = [
     "readme": "https://github.com/cjh050728/campus-zip#readme",
     "demoNote": "",
     "cover": "",
-    "screenshots": []
-  },
-  {
-    "id": "classroom-booking",
-    "title": "강의실 예약",
-    "summary": "중간고사 대비 실기 연습 — 예약 규칙을 지키는 강의실 예약 시스템",
-    "description": "강의실과 요일을 골라 예약 현황을 보고, 예약 · 내 예약 확인 · 취소를 할 수 있는 시스템이에요. 규칙 판단은 solution.py의 RoomBooking 클래스가 하고, 웹페이지는 결과만 보여 줘요.",
-    "period": "2026년 10월 (GitHub 업로드 10월 27일)",
-    "status": "완료",
-    "category": "시험·실습",
-    "stack": [
-      "Python",
-      "HTML/CSS/JS",
-      "GitHub Pages"
-    ],
-    "aiTools": [],
-    "why": "바이브코딩 중간고사(실기)를 앞두고, 시험과 같은 형식(solution.py + 그 파일을 쓰는 웹 + GitHub 배포)으로 미리 연습했어요.",
-    "problem": "",
-    "pain": "",
-    "challenges": "",
-    "constraints": "강의실 A101·A102·B201, 월~금, 9시~21시\n한 번에 최대 3시간, 시작 < 끝, 시간은 정수만 (True/False 제외)\n같은 강의실·요일 시간 겹침 불가 (끝나는 시각에 바로 시작은 가능)\n한 사람은 같은 요일 최대 2건 (강의실 합산)",
-    "solution": "규칙 판단은 RoomBooking 클래스가 하고, 웹은 입력값을 그대로 넘겨 결과만 보여 주게 나눴어요.",
-    "process": "RoomBooking 클래스 구현: book, cancel, get_schedule\n웹페이지 4단계: 예약 현황 → 예약 → 내 예약 확인 → 취소\nGitHub Pages로 배포",
-    "aiUsage": "",
-    "decisions": "빈 시간을 누르면 예약 칸에 시간이 자동으로 채워지게 했어요.",
-    "prompts": [],
-    "features": [
-      {
-        "name": "예약 현황",
-        "desc": "강의실과 요일을 고르면 그날 예약 현황이 시간순으로 보여요.",
-        "img": ""
-      },
-      {
-        "name": "예약하기",
-        "desc": "시작·끝 시간과 이름을 넣으면 규칙을 검사해 예약해요.",
-        "img": ""
-      },
-      {
-        "name": "내 예약 확인 · 취소",
-        "desc": "이름으로 내 예약만 보고, 예약한 사람만 취소할 수 있어요.",
-        "img": ""
-      }
-    ],
-    "result": "예약 현황, 예약, 내 예약, 취소 4가지 기능이 배포 링크에서 동작",
-    "tests": "",
-    "solved": "",
-    "learned": "시험 전에 같은 형식으로 미리 배포까지 해 보니 시험 당일에 배포 순서로 헤매지 않을 수 있었어요.\n배포한 뒤 링크를 직접 열어 확인하는 습관이 생겼어요.",
-    "next": "",
-    "demo": "https://cjh050728.github.io/classroom-booking_/",
-    "repo": "https://github.com/cjh050728/classroom-booking_",
-    "readme": "https://github.com/cjh050728/classroom-booking_#readme",
-    "demoNote": "예약은 창이 열려 있는 동안만 기억되고, 새로고침하면 처음 상태로 돌아가요.",
-    "cover": "",
-    "screenshots": []
+    "screenshots": [],
+    "date": "2026-10-20"
   },
   {
     "id": "campus-genre",
@@ -478,61 +539,8 @@ window.PORTFOLIO_SEED = [
     "readme": "https://github.com/cjh050728/campus-genre#readme",
     "demoNote": "",
     "cover": "",
-    "screenshots": []
-  },
-  {
-    "id": "my-day-ai",
-    "title": "MY DAY AI",
-    "summary": "매일 아침 카톡으로 오는 나만의 AI 비서",
-    "description": "바이브코딩 수업 실습 5 '나 대신 챙겨 주는 AI 비서'예요. GitHub Actions가 정해진 시간에 정보를 가져오고, AI가 판단해서 카톡 '나에게 보내기'로 알려 줘요.",
-    "period": "2026년 11월",
-    "status": "작성 필요",
-    "category": "AI 서비스",
-    "stack": [
-      "GitHub Actions",
-      "Gemini API",
-      "카카오톡 나에게 보내기"
-    ],
-    "aiTools": [
-      "ChatGPT",
-      "Gemini"
-    ],
-    "why": "바이브코딩 수업 실습 과제였어요.",
-    "problem": "",
-    "pain": "",
-    "challenges": "",
-    "constraints": "GitHub Actions로 정해진 시간에 실행\nAI가 판단한 결과를 카톡 '나에게 보내기'로 알림",
-    "solution": "매일 아침 8시에 날씨 + 오늘 캘린더 일정 + 응원 메시지를 받도록 정했어요.",
-    "process": "GPT가 짜 준 초안(프로젝트명 MY DAY AI)을 수업 조건에 맞게 다듬음",
-    "aiUsage": "",
-    "decisions": "학교 공지 알리미는 필요 없어서 뺐어요.\n수업 알림은 에타가 이미 알려 줘서 뺐어요.\n성경 구절과 영어 단어도 빼고, 꼭 필요한 것만 남겼어요.",
-    "prompts": [
-      {
-        "purpose": "수업 조건에 맞게 AI 비서 기획 다듬기",
-        "prompt": "(요청 요지) 매일 아침 8시에 오늘 날씨와 캘린더 일정을 보고, 오늘 하루를 응원하는 짧은 메시지를 카톡 '나에게 보내기'로 보내 줘.",
-        "initial": "GPT가 'MY DAY AI'라는 이름으로 초안을 짜 줬는데, 학교 공지·수업 알림·성경 구절·영어 단어까지 들어 있었어요.",
-        "followup": "학교 공지 알리미는 필요 없고, 수업은 에타가 이미 알려 주니 빼고, 성경 구절과 영어 단어도 빼 달라고 했어요. 그리고 수업 조건(GitHub Actions + AI 판단 + 카톡)에 맞게 다듬었어요.",
-        "final": "매일 아침 8시에 날씨 + 오늘 일정 + 응원 메시지만 오는 비서로 정리됐어요."
-      }
-    ],
-    "features": [
-      {
-        "name": "아침 8시 자동 알림",
-        "desc": "날씨, 오늘 캘린더 일정, 응원 메시지를 카톡으로 보내요.",
-        "img": ""
-      }
-    ],
-    "result": "",
-    "tests": "",
-    "solved": "",
-    "learned": "기획은 기능을 더하는 것보다 빼는 게 더 어렵다는 걸 배웠어요. 이미 다른 앱이 해 주는 것은 빼고, 매일 아침 정말 필요한 것만 남겼어요.",
-    "next": "",
-    "demo": "",
-    "repo": "",
-    "readme": "",
-    "demoNote": "카톡으로 오는 알림이라 웹 데모는 없어요. 저장소 주소나 카톡 캡처를 추가해 주세요.",
-    "cover": "",
-    "screenshots": []
+    "screenshots": [],
+    "date": "2026-10-07"
   },
   {
     "id": "joy",
@@ -585,7 +593,8 @@ window.PORTFOLIO_SEED = [
     "readme": "",
     "demoNote": "내 컴퓨터에서만 돌아가는 로컬 LLM이라 온라인 데모는 없어요.",
     "cover": "",
-    "screenshots": []
+    "screenshots": [],
+    "date": "2026-09-30"
   }
 ];
 

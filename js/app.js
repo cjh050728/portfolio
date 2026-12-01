@@ -6,7 +6,7 @@
    ===================================================================== */
 {
 const BLANK = {
-  id: "", title: "", summary: "", description: "", period: "", status: "작성 필요", category: "",
+  id: "", title: "", summary: "", description: "", period: "", date: "", status: "작성 필요", category: "",
   stack: [], aiTools: [],
   why: "", problem: "", pain: "",
   challenges: "", constraints: "",
@@ -353,9 +353,10 @@ function openForm(existing, prefill) {
       <div class="two">${T("title", "프로젝트명", "", 0, true, p.title)}${T("summary", "한 줄 소개", "", 0, true, p.summary)}</div>
       ${T("description", "프로젝트 상세 설명", "", 3, false, p.description)}
       <div class="two">${T("period", "개발 기간", "예: 2026.10.14 ~ 2026.10.21", 0, false, p.period)}
-        <label>개발 상태<select name="status">${STATUSES.map((s) => `<option${s === p.status ? " selected" : ""}>${s}</option>`).join("")}</select></label></div>
-      <div class="two"><label>카테고리<input name="category" list="catList" value="${esc(p.category)}"><datalist id="catList">${cats.map((c) => `<option value="${esc(c)}">`).join("")}</datalist></label>
-        ${T("stack", "사용한 기술 스택", "쉼표로 구분", 0, false, p.stack.join(", "))}</div>
+        <label>최근 작업 날짜<span class="h">프로젝트 목록이 이 날짜의 최신순으로 정렬돼요</span><input type="date" name="date" value="${esc(p.date || (isNew ? new Date().toISOString().slice(0, 10) : ""))}"></label></div>
+      <div class="two"><label>개발 상태<select name="status">${STATUSES.map((s) => `<option${s === p.status ? " selected" : ""}>${s}</option>`).join("")}</select></label>
+        <label>카테고리<input name="category" list="catList" value="${esc(p.category)}"><datalist id="catList">${cats.map((c) => `<option value="${esc(c)}">`).join("")}</datalist></label></div>
+      ${T("stack", "사용한 기술 스택", "쉼표로 구분", 0, false, p.stack.join(", "))}
       ${T("aiTools", "사용한 AI 도구", "쉼표로 구분 (예: Claude Code, ChatGPT)", 0, false, p.aiTools.join(", "))}
     </fieldset>
     <fieldset><legend class="en">WHY I STARTED</legend>
@@ -418,7 +419,7 @@ function openForm(existing, prefill) {
     }).filter((x) => x.name || x.desc || x.img);
     const cover = $("#coverBox .thumb", el);
     const next = Object.assign(norm(existing || {}), {
-      title: g("title"), summary: g("summary"), description: g("description"), period: g("period"), status: g("status"), category: g("category"),
+      title: g("title"), summary: g("summary"), description: g("description"), period: g("period"), date: g("date"), status: g("status"), category: g("category"),
       stack: csv("stack"), aiTools: csv("aiTools"), why: g("why"), problem: g("problem"), pain: g("pain"),
       challenges: g("challenges"), constraints: g("constraints"), solution: g("solution"), process: g("process"), aiUsage: g("aiUsage"), decisions: g("decisions"),
       prompts, features, result: g("result"), tests: g("tests"), solved: g("solved"), learned: g("learned"), next: g("next"),
