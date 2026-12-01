@@ -105,37 +105,8 @@ window.PORTFOLIO_SEED = [
     "repo": "",
     "readme": "",
     "demoNote": "아직 완성 전이지만, 실제 AI(Gemini)로 답변하는 배포 버전이에요.",
-    "cover": "assets/localmate/cover.jpg",
-    "screenshots": [
-      {
-        "src": "assets/localmate/home.jpg",
-        "caption": "홈 — 주요 기능 4개와 생활 카테고리"
-      },
-      {
-        "src": "assets/localmate/ask.jpg",
-        "caption": "AI에게 질문하기 — 글이나 사진으로 질문"
-      },
-      {
-        "src": "assets/localmate/answer.jpg",
-        "caption": "AI 답변 — 상황 이해와 해결 방법"
-      },
-      {
-        "src": "assets/localmate/phrases.jpg",
-        "caption": "주의할 점과 바로 쓰는 영어 표현"
-      },
-      {
-        "src": "assets/localmate/practice.jpg",
-        "caption": "영어 연습 — 문장 교정과 설명"
-      },
-      {
-        "src": "assets/localmate/guide.jpg",
-        "caption": "생활 정보 — 팁은 얼마나 줘야 할까?"
-      },
-      {
-        "src": "assets/localmate/saved.jpg",
-        "caption": "보관함 — 저장한 답변과 생활 정보"
-      }
-    ],
+    "cover": "",
+    "screenshots": [],
     "date": "2026-11-25"
   },
   {
@@ -318,21 +289,8 @@ window.PORTFOLIO_SEED = [
     "repo": "https://github.com/cjh050728/library-loan",
     "readme": "https://github.com/cjh050728/library-loan#readme",
     "demoNote": "처음 열면 파이썬 시스템을 불러오는 데 10초쯤 걸려요.",
-    "cover": "assets/library-loan/cover.jpg",
-    "screenshots": [
-      {
-        "src": "assets/library-loan/ready.jpg",
-        "caption": "처음 화면 — solution.py를 불러와 '준비 완료'"
-      },
-      {
-        "src": "assets/library-loan/borrow.jpg",
-        "caption": "B001을 1일째에 대출 → 성공"
-      },
-      {
-        "src": "assets/library-loan/loans.jpg",
-        "caption": "대출 목록 — 반납 기한 15일째 (1 + 14일)"
-      }
-    ],
+    "cover": "",
+    "screenshots": [],
     "date": "2026-10-28"
   },
   {
