@@ -251,5 +251,5 @@ footer .btn{background:#ffffff10;border-color:#ffffff33;color:#fff}
 .mini .gen::before{inset:6px}
 .feat .im{aspect-ratio:4/3}
 .feat .im img{object-position:top}
-.shots{grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr))}
-.shots img{aspect-ratio:9/16;object-fit:cover;object-position:top;width:100%}
+.shots{grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));align-items:start}
+.shots img{width:100%;height:auto;max-height:460px;object-fit:contain;background:var(--surface2)}

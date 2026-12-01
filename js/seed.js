@@ -296,17 +296,17 @@ window.PORTFOLIO_SEED = [
       {
         "name": "대출",
         "desc": "책 번호·이름·며칠째를 넣으면 성공/실패를 알려 줘요. 실패 조건 6가지를 모두 검사해요.",
-        "img": ""
+        "img": "assets/library-loan/f-borrow.jpg"
       },
       {
         "name": "반납",
         "desc": "반납하면 연체 일수를 돌려줘요. 연체했으면 그 일수만큼 대출이 정지돼요.",
-        "img": ""
+        "img": "assets/library-loan/f-return.jpg"
       },
       {
         "name": "대출 목록",
         "desc": "이름을 넣으면 지금 빌리고 있는 책을 반납 기한과 함께 보여 줘요.",
-        "img": ""
+        "img": "assets/library-loan/f-loans.jpg"
       }
     ],
     "result": "대출·반납·대출 목록이 배포 링크에서 동작하는 웹페이지",
@@ -318,8 +318,21 @@ window.PORTFOLIO_SEED = [
     "repo": "https://github.com/cjh050728/library-loan",
     "readme": "https://github.com/cjh050728/library-loan#readme",
     "demoNote": "처음 열면 파이썬 시스템을 불러오는 데 10초쯤 걸려요.",
-    "cover": "",
-    "screenshots": [],
+    "cover": "assets/library-loan/cover.jpg",
+    "screenshots": [
+      {
+        "src": "assets/library-loan/ready.jpg",
+        "caption": "처음 화면 — solution.py를 불러와 '준비 완료'"
+      },
+      {
+        "src": "assets/library-loan/borrow.jpg",
+        "caption": "B001을 1일째에 대출 → 성공"
+      },
+      {
+        "src": "assets/library-loan/loans.jpg",
+        "caption": "대출 목록 — 반납 기한 15일째 (1 + 14일)"
+      }
+    ],
     "date": "2026-10-28"
   },
   {
