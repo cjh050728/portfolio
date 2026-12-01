@@ -440,27 +440,27 @@ window.PORTFOLIO_SEED = [
       {
         "name": "조건 필터링",
         "desc": "성별·나이·키·흡연·종교 조건을 양방향으로 확인해 맞지 않는 사람을 걸러요.",
-        "img": ""
+        "img": "assets/neorangnarang/f-filter.jpg"
       },
       {
         "name": "매칭 점수 및 이유",
         "desc": "100점 만점으로 점수를 매기고, 1위 카드에 점수를 가장 많이 받은 항목 3개와 2위와의 차이를 보여 줘요.",
-        "img": ""
+        "img": "assets/neorangnarang/f-score.jpg"
       },
       {
         "name": "Ollama 기반 AI 설명",
         "desc": "'나랑이'가 계산된 사실만 보고 추천 이유를 문장으로 설명해요.",
-        "img": ""
+        "img": "assets/neorangnarang/f-narang.jpg"
       },
       {
         "name": "채팅",
         "desc": "좋아요를 누르고 상대 기준 점수가 60점 이상이면 매칭되고, 매칭된 사람과만 채팅할 수 있어요.",
-        "img": ""
+        "img": "assets/neorangnarang/f-chat.jpg"
       },
       {
         "name": "상대별 자동 답장",
         "desc": "가상 프로필은 관심사와 연락 스타일에 맞춰 답장해요. 연락을 자주 하는 사람은 빠르고 이모티콘이 많고, 가끔 하는 사람은 느리고 짧게 답해요.",
-        "img": ""
+        "img": "assets/neorangnarang/f-reply.jpg"
       }
     ],
     "result": "예시 프로필(연인 모드) 결과: 1위 노래하는곰 88.0점 — 원하는 성격 3개 모두 일치(+20.0), 관심사 3개 겹침(+12.0), 연락 스타일 같음(+10.0), 2위보다 15.5점 높음",
