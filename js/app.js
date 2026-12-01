@@ -427,6 +427,7 @@ function openForm(existing, prefill) {
       cover: cover ? cover.dataset.src : "",
       screenshots: $$("#shotBox .thumb", el).map((t) => ({ src: t.dataset.src, caption: (t.querySelector("[data-cap]") || {}).value || "" }))
     });
+    next.edited = true; // 직접 수정한 표시 (기본 내용으로 덮어쓰지 않음)
     if (isNew) next.id = Store.newId(next.title);
     const r = await Store.save(next);
     if (!r.ok) return err(r.reason === "full" ? "저장 공간이 꽉 찼어요. 이미지 수를 줄이거나 작은 이미지로 바꿔 주세요." : "이 브라우저에서는 저장할 수 없어요. (사생활 보호 모드 등)");

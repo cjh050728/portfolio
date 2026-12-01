@@ -42,7 +42,10 @@
         // 저장된 목록이 있어도, 그 뒤에 새로 추가된 기본 프로젝트는 뒤에 붙여 줘요 (지운 것은 다시 안 생김)
         const known = new Set(await adapter.loadKnownSeed());
         const fresh = (window.PORTFOLIO_SEED || []).filter((p) => !known.has(p.id) && !saved.some((x) => x.id === p.id));
-        projects = saved.concat(clone(fresh));
+        // 직접 수정하지 않은 기본 프로젝트는 항상 최신 기본 내용으로 바꿔요 (사진·글이 바뀌면 바로 보이게)
+        const seed = window.PORTFOLIO_SEED || [];
+        const refreshed = saved.map((x) => (!x.edited && seed.some((s) => s.id === x.id)) ? clone(seed.find((s) => s.id === x.id)) : x);
+        projects = refreshed.concat(clone(fresh));
         if (fresh.length) await adapter.saveProjects(projects);
       } else projects = clone(window.PORTFOLIO_SEED || []);
       profile = Object.assign(clone(window.PORTFOLIO_PROFILE || {}), (await adapter.loadProfile()) || {});
