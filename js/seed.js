@@ -147,12 +147,12 @@ window.PORTFOLIO_SEED = [
       {
         "name": "웹 검색창 인기 콘텐츠 (내 담당)",
         "desc": "검색창을 누르면 인기 콘텐츠 1~10위가 펼쳐지고, 글자를 쓰기 시작하면 사라져요.",
-        "img": ""
+        "img": "assets/gyotong/f-popular.jpg"
       },
       {
         "name": "장소 추가 신청 + 관리자 승인 (내 담당)",
         "desc": "학생이 새 장소를 신청하면 관리자가 시트에서 승인한 것만 사이트에 보여요.",
-        "img": ""
+        "img": "assets/gyotong/f-addplace.jpg"
       },
       {
         "name": "맛집 지도",
@@ -162,7 +162,7 @@ window.PORTFOLIO_SEED = [
       {
         "name": "교내 버스 · 학사일정 D-day",
         "desc": "정류장 지도와 실시간 도착 정보, 학사일정 D-day.",
-        "img": ""
+        "img": "assets/gyotong/f-bus.jpg"
       },
       {
         "name": "AI 안내 챗봇",
@@ -331,17 +331,17 @@ window.PORTFOLIO_SEED = [
       {
         "name": "예약 현황",
         "desc": "강의실과 요일을 고르면 그날 예약 현황이 시간순으로 보여요.",
-        "img": ""
+        "img": "assets/classroom-booking/f-schedule.jpg"
       },
       {
         "name": "예약하기",
         "desc": "시작·끝 시간과 이름을 넣으면 규칙을 검사해 예약해요.",
-        "img": ""
+        "img": "assets/classroom-booking/f-book.jpg"
       },
       {
         "name": "내 예약 확인 · 취소",
         "desc": "이름으로 내 예약만 보고, 예약한 사람만 취소할 수 있어요.",
-        "img": ""
+        "img": "assets/classroom-booking/f-mine.jpg"
       }
     ],
     "result": "예약 현황, 예약, 내 예약, 취소 4가지 기능이 배포 링크에서 동작",
