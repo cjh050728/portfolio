@@ -48,7 +48,7 @@ async function copyText(text, btn) {
 }
 function textBlock(t) {
   const ls = lines(t);
-  if (!ls.length) return PENDING;
+  if (!ls.length) return "";
   if (ls.length === 1) return `<p>${esc(ls[0])}</p>`;
   return `<ul>${ls.map((l) => `<li>${esc(l)}</li>`).join("")}</ul>`;
 }
@@ -89,7 +89,7 @@ function confirmBox(title, msg, okText = "확인", danger = false) {
 /* ---------- INTRO ---------- */
 function renderIntro() {
   const pf = Store.profile();
-  const field = (label, v) => `<div><dt>${label}</dt><dd>${v ? esc(v) : PENDING}</dd></div>`;
+  const field = (label, v) => (v ? `<div><dt>${label}</dt><dd>${esc(v)}</dd></div>` : "");
   $("#who").innerHTML = `<div class="name">${esc(pf.name || "이름")}<small>${esc([pf.school, pf.role].filter(Boolean).join(" · "))}</small></div>
     <dl>${field("소개", pf.intro)}${field("나의 개발 철학", pf.philosophy)}${field("바이브코딩을 시작한 이유", pf.whyVibe)}</dl>`;
   const gh = pf.github ? `https://github.com/${encodeURIComponent(pf.github)}` : "https://github.com";
@@ -127,7 +127,7 @@ function renderArchive() {
   $("#grid").innerHTML = shown.length ? shown.map((p) => `<article class="card">
       <div class="cv">${coverHtml(p)}<span class="st">${badge(p.status)}</span></div>
       <div class="bd"><h3>${esc(p.title)}</h3><p>${esc(p.summary)}</p>
-        <div class="tags">${tagsHtml(p.stack) || '<span class="pending">기술 스택 입력 대기</span>'}</div>
+        ${p.stack.length ? `<div class="tags">${tagsHtml(p.stack)}</div>` : ""}
         <div class="row"><a class="btn sm pri" href="#project-${esc(p.id)}">상세 보기</a>
         ${safeUrl(p.demo) ? `<a class="btn sm" href="${esc(safeUrl(p.demo))}" target="_blank" rel="noopener">Live Demo ↗</a>` : `<span class="btn sm off">데모 준비 중</span>`}</div>
       </div></article>`).join("")
@@ -143,13 +143,13 @@ document.addEventListener("click", (e) => {
 
 /* ---------- AI & PROMPT ENGINEERING ---------- */
 function promptLog(p, x, i) {
-  const step = (k, v) => `<div><b>${k}</b>${v ? esc(v) : PENDING}</div>`;
+  const step = (k, v) => (v ? `<div><b>${k}</b>${esc(v)}</div>` : "");
   return `<article class="plog">
     <div class="ph"><div><h3>${esc(x.purpose || "프롬프트 " + (i + 1))}</h3><p>${esc(p.title)}</p></div>
       <a class="btn sm" href="#project-${esc(p.id)}">프로젝트 보기</a></div>
     <div class="pb">
-      ${x.prompt ? `<div class="code"><span class="cl">PROMPT</span><button class="cp" type="button" data-copy>복사</button><pre>${esc(x.prompt)}</pre></div>` : `<p class="note">프롬프트 ${PENDING}</p>`}
-      <div class="steps5">${step("AI의 초기 결과", x.initial)}${step("추가 수정 요청", x.followup)}${step("최종 개선 결과", x.final)}</div>
+      ${x.prompt ? `<div class="code"><span class="cl">PROMPT</span><button class="cp" type="button" data-copy>복사</button><pre>${esc(x.prompt)}</pre></div>` : ""}
+      ${(x.initial || x.followup || x.final) ? `<div class="steps5">${step("AI의 초기 결과", x.initial)}${step("추가 수정 요청", x.followup)}${step("최종 개선 결과", x.final)}</div>` : ""}
     </div></article>`;
 }
 function renderAI() {
@@ -225,9 +225,10 @@ document.addEventListener("click", (e) => {
 
 /* ---------- 상세 페이지 ---------- */
 function sec(id, en, ko, body) {
+  if (!String(body || "").trim()) return "";
   return `<section class="sec" id="${id}"><div class="wrap"><div class="g"><div><div class="k en">${en}</div><h2>${ko}</h2></div><div class="fields">${body}</div></div></div></section>`;
 }
-const fld = (label, t) => `<div class="f"><h4>${label}</h4>${textBlock(t)}</div>`;
+const fld = (label, t) => { const b = textBlock(t); return b ? `<div class="f"><h4>${label}</h4>${b}</div>` : ""; };
 function renderDetail(id) {
   const raw = Store.get(id);
   const el = $("#detail");
@@ -239,22 +240,23 @@ function renderDetail(id) {
   const demo = safeUrl(p.demo), repo = safeUrl(p.repo), readme = safeUrl(p.readme);
   const linkBtns = (cls = "") =>
     (demo ? `<a class="btn ${cls || "pri"}" href="${esc(demo)}" target="_blank" rel="noopener">Live Demo ↗</a>` : `<span class="btn off">데모 준비 중</span>`) +
-    (repo ? `<a class="btn" href="${esc(repo)}" target="_blank" rel="noopener">GitHub Repository ↗</a>` : `<span class="btn off">저장소 입력 대기</span>`) +
-    (readme ? `<a class="btn" href="${esc(readme)}" target="_blank" rel="noopener">README ↗</a>` : `<span class="btn off">README 입력 대기</span>`);
-  const inline = (arr) => (arr.length ? `<div class="tags">${tagsHtml(arr)}</div>` : PENDING);
+    (repo ? `<a class="btn" href="${esc(repo)}" target="_blank" rel="noopener">GitHub Repository ↗</a>` : "") +
+    (readme ? `<a class="btn" href="${esc(readme)}" target="_blank" rel="noopener">README ↗</a>` : "");
+  const ovItem = (k, v) => (v ? `<div><h4>${k}</h4>${v}</div>` : "");
+  const inline = (arr) => (arr.length ? `<div class="tags">${tagsHtml(arr)}</div>` : "");
 
   const overview = `<div class="ov-grid">
-      <div><h4>프로젝트명</h4>${esc(p.title)}</div><div><h4>한 줄 소개</h4>${p.summary ? esc(p.summary) : PENDING}</div>
-      <div><h4>개발 기간</h4>${p.period ? esc(p.period) : PENDING}</div><div><h4>개발 상태</h4>${badge(p.status)}</div>
-      <div><h4>사용 기술</h4>${inline(p.stack)}</div><div><h4>사용 AI 도구</h4>${inline(p.aiTools)}</div></div>
+      ${ovItem("프로젝트명", esc(p.title))}${ovItem("한 줄 소개", esc(p.summary))}
+      ${ovItem("개발 기간", esc(p.period))}${ovItem("개발 상태", badge(p.status))}
+      ${ovItem("사용 기술", inline(p.stack))}${ovItem("사용 AI 도구", inline(p.aiTools))}</div>
     ${fld("프로젝트 설명", p.description)}`;
-  const prompts = p.prompts.length ? p.prompts.map((x, i) => `<div class="f"><h4>${esc(x.purpose || "프롬프트 " + (i + 1))}</h4>
-      ${x.prompt ? `<div class="code"><span class="cl">PROMPT</span><button class="cp" type="button" data-copy>복사</button><pre>${esc(x.prompt)}</pre></div>` : PENDING}
-      <div class="steps5" style="margin-top:10px"><div><b>AI의 초기 결과</b>${x.initial ? esc(x.initial) : PENDING}</div><div><b>추가 수정 요청</b>${x.followup ? esc(x.followup) : PENDING}</div><div><b>최종 개선 결과</b>${x.final ? esc(x.final) : PENDING}</div></div></div>`).join("")
-    : `<div class="f"><h4>실제 사용한 프롬프트</h4>${PENDING}<p class="note" style="margin-top:8px">수정 화면에서 프롬프트, 작성 목적, AI의 초기 결과, 추가 수정 요청, 최종 결과를 기록할 수 있어요.</p></div>`;
+  const stepD = (k, v) => (v ? `<div><b>${k}</b>${esc(v)}</div>` : "");
+  const prompts = p.prompts.map((x, i) => `<div class="f"><h4>${esc(x.purpose || "프롬프트 " + (i + 1))}</h4>
+      ${x.prompt ? `<div class="code"><span class="cl">PROMPT</span><button class="cp" type="button" data-copy>복사</button><pre>${esc(x.prompt)}</pre></div>` : ""}
+      ${(x.initial || x.followup || x.final) ? `<div class="steps5" style="margin-top:10px">${stepD("AI의 초기 결과", x.initial)}${stepD("추가 수정 요청", x.followup)}${stepD("최종 개선 결과", x.final)}</div>` : ""}</div>`).join("");
   const feats = p.features.length ? `<div class="feats">${p.features.map((f) => `<div class="feat">
-      <div class="im">${f.img ? `<img src="${esc(f.img)}" alt="${esc(f.name)} 화면" loading="lazy">` : "화면 이미지 입력 대기"}</div>
-      <div class="tx"><h4>${esc(f.name || "기능")}</h4><p>${f.desc ? esc(f.desc) : "설명 입력 대기"}</p></div></div>`).join("")}</div>` : `<div class="f"><h4>주요 기능</h4>${PENDING}</div>`;
+      ${f.img ? `<div class="im"><img src="${esc(f.img)}" alt="${esc(f.name)} 화면" loading="lazy"></div>` : ""}
+      <div class="tx"><h4>${esc(f.name || "기능")}</h4>${f.desc ? `<p>${esc(f.desc)}</p>` : ""}</div></div>`).join("")}</div>` : "";
   const shots = p.screenshots.length ? `<div class="f"><h4>프로젝트 스크린샷</h4><div class="shots">${p.screenshots.map((s) => `<figure><img src="${esc(s.src)}" alt="${esc(s.caption || p.title + " 스크린샷")}" loading="lazy">${s.caption ? `<figcaption>${esc(s.caption)}</figcaption>` : ""}</figure>`).join("")}</div></div>` : "";
   const done = p.features.map((f) => f.name).filter(Boolean).join("\n");
   const demoBlock = demo
@@ -296,6 +298,7 @@ function renderDetail(id) {
     $("#demoBox").innerHTML = `<iframe src="${esc(demo)}" title="${esc(p.title)} 실제 화면" loading="lazy" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-downloads"></iframe>`;
     ld.remove();
   };
+  $$(".toc [data-jump]").forEach((a) => { if (!document.getElementById(a.dataset.jump)) a.remove(); });
   $$(".toc [data-jump]").forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); document.getElementById(a.dataset.jump).scrollIntoView({ behavior: "smooth" }); }));
 }
 
