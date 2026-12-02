@@ -169,7 +169,7 @@ function repoCard(r) {
     <div class="row">
       <a class="btn sm" href="${esc(r.url)}" target="_blank" rel="noopener">저장소 ↗</a>
       <a class="btn sm" href="${esc(r.url)}#readme" target="_blank" rel="noopener">README ↗</a>
-      ${added ? `<a class="added" href="#project-${esc(added.id)}">등록됨 ✓</a>` : `<button class="btn sm pri" type="button" data-addrepo="${esc(r.name)}">포트폴리오에 추가</button>`}
+      ${added ? `<a class="added" href="#project-${esc(added.id)}">등록됨 ✓</a>` : `<button class="btn sm pri admin-only" type="button" data-addrepo="${esc(r.name)}">포트폴리오에 추가</button>`}
     </div></article>`;
 }
 let repoCache = [];
@@ -288,7 +288,7 @@ function renderDetail(id) {
   ${sec("d-features", "KEY FEATURES", "주요 기능", feats + shots)}
   ${sec("d-result", "RESULT", "결과", fld("최종 결과물", p.result) + fld("테스트 결과", p.tests) + fld("구현 완료 기능", done) + fld("해결한 문제", p.solved) + fld("프로젝트를 통해 배운 점", p.learned) + fld("다음 개선 계획", p.next))}
   ${sec("d-demo", "DEMO & SOURCE", "데모와 코드", `${p.demoNote ? `<p class="note">${esc(p.demoNote)}</p>` : ""}${demoBlock}<div class="row">${linkBtns()}</div>`)}
-  <div class="wrap danger-zone"><button class="btn" type="button" id="editP">수정하기</button><button class="btn danger" type="button" id="delP">삭제하기</button></div>`;
+  <div class="wrap danger-zone admin-only"><button class="btn" type="button" id="editP">수정하기</button><button class="btn danger" type="button" id="delP">삭제하기</button></div>`;
 
   $("#editP").onclick = () => openForm(Store.get(id));
   $("#delP").onclick = async () => {
@@ -506,8 +506,15 @@ $("#resetBtn").addEventListener("click", async () => {
 
 /* ---------- 화면 전환 ---------- */
 function renderHome() { renderIntro(); renderArchive(); renderAI(); if (repoCache.length) showRepos(repoCache, "", false); }
+/* 관리 모드: 주소 끝에 #admin → 추가·수정·삭제 버튼이 보여요. #admin-off → 다시 숨겨요. */
+function setAdmin(on) { try { on ? localStorage.setItem("bsg-portfolio:admin", "1") : localStorage.removeItem("bsg-portfolio:admin"); } catch (e) {} document.body.classList.toggle("admin", on); }
+try { document.body.classList.toggle("admin", localStorage.getItem("bsg-portfolio:admin") === "1"); } catch (e) {}
 function route() {
-  const h = decodeURIComponent(location.hash.slice(1));
+  let h = decodeURIComponent(location.hash.slice(1));
+  if (h === "admin" || h === "admin-off") {
+    setAdmin(h === "admin"); toast(h === "admin" ? "관리 모드: 추가·수정·삭제 버튼이 보여요" : "관리 모드를 껐어요");
+    history.replaceState(null, "", location.pathname + location.search); h = "";
+  }
   if (h.startsWith("project-")) {
     $("#home").classList.add("hidden"); $("#detail").classList.remove("hidden");
     renderDetail(h.slice(8)); window.scrollTo(0, 0);

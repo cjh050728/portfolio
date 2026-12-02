@@ -32,7 +32,7 @@
         <div class="row">
           <a class="btn lem" href="#projects">프로젝트 둘러보기 →</a>
           <a class="btn" id="ghLink" href="https://github.com/cjh050728" target="_blank" rel="noopener">GitHub 바로가기 ↗</a>
-          <button class="btn ghost" type="button" id="editProfile">소개 수정</button>
+          <button class="btn ghost admin-only" type="button" id="editProfile">소개 수정</button>
         </div>
       </div>
       <div class="showcase" id="showcase" aria-label="최근 프로젝트"></div>
@@ -44,7 +44,7 @@
     <div class="wrap">
       <div class="sh">
         <div><div class="k en">PROJECT ARCHIVE</div><h2>프로젝트</h2><p>카드를 누르면 문제를 발견한 이유부터 해결 과정, 결과까지 볼 수 있어요.</p></div>
-        <button class="btn pri" type="button" id="addBtn">＋ 프로젝트 추가</button>
+        <button class="btn pri admin-only" type="button" id="addBtn">＋ 프로젝트 추가</button>
       </div>
       <div class="tools">
         <label class="search"><span class="sr">프로젝트 검색</span>
@@ -104,7 +104,7 @@
 <footer>
   <div class="wrap">
     <div><b class="en" style="color:#fff">BUILD. SOLVE. GROW.</b><br><span id="footName">최주희</span> · 바이브코딩 포트폴리오</div>
-    <div class="row">
+    <div class="row admin-only">
       <button class="btn sm" type="button" id="exportBtn">데이터 내보내기</button>
       <button class="btn sm" type="button" id="importBtn">데이터 가져오기</button>
       <button class="btn sm" type="button" id="resetBtn">처음 상태로</button>

@@ -253,3 +253,6 @@ footer .btn{background:#ffffff10;border-color:#ffffff33;color:#fff}
 .feat .im img{object-position:top}
 .shots{grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));align-items:start}
 .shots img{width:100%;height:auto;max-height:460px;object-fit:contain;background:var(--surface2)}
+
+/* 관리 모드(#admin)에서만 보이는 버튼 */
+body:not(.admin) .admin-only{display:none!important}
