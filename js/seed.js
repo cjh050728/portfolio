@@ -35,7 +35,7 @@ window.PORTFOLIO_SEED = [
     ],
     "aiTools": [
       "Claude Code",
-      "Gemini"
+      "Gemini (앱 안 AI)"
     ],
     "why": "대학 창업 아이디어 과제로 시작했어요. 과제 제출용이 아니라 실제로 반복해서 쓸 수 있는 MVP를 목표로 했어요.",
     "problem": "해외에 처음 사는 사람은 세탁기 쓰는 법, 식당 주문, 버스 타기처럼 작은 일에서 막혀요. 번역만으로는 '그래서 지금 뭘 해야 하는지'와 '현지에서 실제로 뭐라고 말하는지'를 알 수 없어요.",
@@ -124,7 +124,10 @@ window.PORTFOLIO_SEED = [
       "Cloudflare Workers",
       "GitHub Pages"
     ],
-    "aiTools": [],
+    "aiTools": [
+      "Claude",
+      "Gemini (앱 안 챗봇)"
+    ],
     "why": "조원마다 따로 만든 캠퍼스 정보 앱에 각자 좋은 점이 있어서, 하나로 합쳐 한 페이지로 완성하기로 했어요.",
     "problem": "교통대 학생이 실제로 쓸 수 있는 한 사이트로 정보를 모아야 했어요.",
     "pain": "",
@@ -197,8 +200,9 @@ window.PORTFOLIO_SEED = [
       "카카오톡 나에게 보내기"
     ],
     "aiTools": [
-      "ChatGPT",
-      "Gemini"
+      "ChatGPT (초안)",
+      "Claude",
+      "Gemini (메시지 생성)"
     ],
     "why": "바이브코딩 수업 실습 과제였어요.",
     "problem": "",
@@ -262,7 +266,9 @@ window.PORTFOLIO_SEED = [
       "Pyodide",
       "GitHub Pages"
     ],
-    "aiTools": [],
+    "aiTools": [
+      "Claude"
+    ],
     "why": "바이브코딩 수업 중간고사 실기 과제였어요.",
     "problem": "대출·반납·대출 목록 규칙을 하나도 빠짐없이 지키는 시스템과, 그 시스템을 그대로 쓰는 웹페이지를 만들어 배포해야 했어요.",
     "pain": "",
@@ -316,7 +322,9 @@ window.PORTFOLIO_SEED = [
       "HTML/CSS/JS",
       "GitHub Pages"
     ],
-    "aiTools": [],
+    "aiTools": [
+      "Claude"
+    ],
     "why": "바이브코딩 중간고사(실기)를 앞두고, 시험과 같은 형식(solution.py + 그 파일을 쓰는 웹 + GitHub 배포)으로 미리 연습했어요.",
     "problem": "",
     "pain": "",
@@ -371,7 +379,10 @@ window.PORTFOLIO_SEED = [
       "Ollama",
       "GitHub Pages"
     ],
-    "aiTools": [],
+    "aiTools": [
+      "Claude",
+      "Ollama · gemma3 (앱 안 설명)"
+    ],
     "why": "바이브코딩 수업 실습 과제로 매칭 로직 웹앱을 만들어야 했어요.",
     "problem": "점수만 보여 주면 왜 이 사람이 1위인지 알 수 없어요. 서로 잘 맞는 후보 목록과 함께 '추천 이유'가 나와야 했어요.",
     "pain": "",
@@ -459,7 +470,9 @@ window.PORTFOLIO_SEED = [
       "localStorage",
       "GitHub Pages"
     ],
-    "aiTools": [],
+    "aiTools": [
+      "Claude"
+    ],
     "why": "바이브코딩 수업에서 학생들이 제출한 맛집·숨은장소 정보를 정리해, 신입생과 학생들이 쓰기 좋은 웹으로 만드는 과제였어요.",
     "problem": "학생들이 제출한 정보는 형식이 제각각이라 그대로는 찾아보기 어려웠어요.",
     "pain": "",
@@ -518,7 +531,9 @@ window.PORTFOLIO_SEED = [
       "Canvas",
       "GitHub Pages"
     ],
-    "aiTools": [],
+    "aiTools": [
+      "Claude"
+    ],
     "why": "",
     "problem": "",
     "pain": "",
@@ -573,7 +588,8 @@ window.PORTFOLIO_SEED = [
       "웹 채팅 화면"
     ],
     "aiTools": [
-      "Ollama"
+      "Claude",
+      "Ollama · gemma3 (챗봇 모델)"
     ],
     "why": "수업에서 자기소개 로컬 LLM을 만들어야 했어요.",
     "problem": "",
