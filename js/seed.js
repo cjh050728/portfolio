@@ -635,8 +635,12 @@ window.PORTFOLIO_SEED = [
    2026-12-01에 확인한 공개 저장소 이름과 마지막 업데이트 날짜예요. */
 window.GITHUB_SNAPSHOT = {
   "user": "cjh050728",
-  "checked": "2026-12-01",
+  "checked": "2026-12-02",
   "repos": [
+    {
+      "name": "localmate",
+      "updated": "2026-12-02"
+    },
     {
       "name": "knut-campus-life",
       "updated": "2026-11-17"
