@@ -105,7 +105,7 @@ window.PORTFOLIO_SEED = [
     "repo": "",
     "readme": "",
     "demoNote": "아직 완성 전이지만, 실제 AI(Gemini)로 답변하는 배포 버전이에요.",
-    "cover": "",
+    "cover": "assets/localmate/cover.jpg",
     "screenshots": [],
     "date": "2026-11-25"
   },
@@ -179,7 +179,7 @@ window.PORTFOLIO_SEED = [
     "repo": "https://github.com/cjh050728/knut-campus-life",
     "readme": "https://github.com/cjh050728/knut-campus-life#readme",
     "demoNote": "팀 프로젝트예요. 기능 이름에 '내 담당'이라고 쓴 부분이 주희가 만든 부분이에요.",
-    "cover": "",
+    "cover": "assets/gyotong/cover.jpg",
     "screenshots": [],
     "date": "2026-11-17"
   },
@@ -244,7 +244,7 @@ window.PORTFOLIO_SEED = [
     "repo": "",
     "readme": "",
     "demoNote": "카톡으로 오는 알림이라 웹 데모는 없어요. 위 기능 사진이 실제로 받은 카톡이에요.",
-    "cover": "",
+    "cover": "assets/my-day-ai/cover.jpg",
     "screenshots": [],
     "date": "2026-11-11"
   },
@@ -299,7 +299,7 @@ window.PORTFOLIO_SEED = [
     "repo": "https://github.com/cjh050728/library-loan",
     "readme": "https://github.com/cjh050728/library-loan#readme",
     "demoNote": "처음 열면 파이썬 시스템을 불러오는 데 10초쯤 걸려요.",
-    "cover": "",
+    "cover": "assets/library-loan/cover.jpg",
     "screenshots": [],
     "date": "2026-10-28"
   },
@@ -353,7 +353,7 @@ window.PORTFOLIO_SEED = [
     "repo": "https://github.com/cjh050728/classroom-booking_",
     "readme": "https://github.com/cjh050728/classroom-booking_#readme",
     "demoNote": "예약은 창이 열려 있는 동안만 기억되고, 새로고침하면 처음 상태로 돌아가요.",
-    "cover": "",
+    "cover": "assets/classroom-booking/cover.jpg",
     "screenshots": [],
     "date": "2026-10-27"
   },
@@ -440,7 +440,7 @@ window.PORTFOLIO_SEED = [
     "repo": "https://github.com/cjh050728/neorangnarang",
     "readme": "https://github.com/cjh050728/neorangnarang#readme",
     "demoNote": "'예시 계정으로 둘러보기'로 가입 없이 결과를 볼 수 있어요. 나랑이(LLM) 설명은 Ollama가 켜진 컴퓨터에서만 나오고, 다른 곳에서는 규칙으로 만든 설명이 대신 나와요.",
-    "cover": "",
+    "cover": "assets/neorangnarang/cover.jpg",
     "screenshots": [],
     "date": "2026-10-21"
   },
@@ -501,7 +501,7 @@ window.PORTFOLIO_SEED = [
     "repo": "https://github.com/cjh050728/campus-zip",
     "readme": "https://github.com/cjh050728/campus-zip#readme",
     "demoNote": "",
-    "cover": "",
+    "cover": "assets/campus-zip/cover.jpg",
     "screenshots": [],
     "date": "2026-10-20"
   },
@@ -555,7 +555,7 @@ window.PORTFOLIO_SEED = [
     "repo": "https://github.com/cjh050728/campus-genre",
     "readme": "https://github.com/cjh050728/campus-genre#readme",
     "demoNote": "",
-    "cover": "",
+    "cover": "assets/campus-genre/cover.jpg",
     "screenshots": [],
     "date": "2026-10-07"
   },
