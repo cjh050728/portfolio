@@ -174,6 +174,10 @@ function repoCard(r) {
 }
 let repoCache = [];
 function showRepos(list, msg, isErr) {
+  const hide = (window.GITHUB_HIDE || []).map((x) => x.toLowerCase());
+  const hidden = list.filter((r) => hide.includes(String(r.name).toLowerCase())).length;
+  list = list.filter((r) => !hide.includes(String(r.name).toLowerCase()));
+  if (hidden && msg) msg += ` (겹치는 저장소와 이 포트폴리오 저장소 ${hidden}개는 숨겼어요.)`;
   repoCache = list;
   $("#ghOut").innerHTML = (msg ? `<p class="gh-msg${isErr ? " err" : ""}" role="status">${msg}</p>` : "") +
     (list.length ? `<div class="repos">${list.map(repoCard).join("")}</div>` : "");
@@ -211,7 +215,7 @@ async function loadRepos(user) {
     pages: !!r.has_pages,
     pagesUrl: r.has_pages ? (String(r.name).toLowerCase() === `${user.toLowerCase()}.github.io` ? `https://${user.toLowerCase()}.github.io/` : `https://${user.toLowerCase()}.github.io/${r.name}/`) : ""
   })).filter((r) => isUrl(r.url));
-  showRepos(list, `공개 저장소 ${list.length}개를 불러왔어요.`, false);
+  showRepos(list, `공개 저장소를 불러왔어요.`, false);
 }
 $("#ghForm").addEventListener("submit", (e) => { e.preventDefault(); loadRepos($("#ghUser").value); });
 document.addEventListener("click", (e) => {

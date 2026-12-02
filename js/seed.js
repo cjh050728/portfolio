@@ -659,3 +659,6 @@ window.GITHUB_SNAPSHOT = {
     }
   ]
 };
+
+/* GitHub 영역에서 숨길 저장소 (같은 프로젝트를 여러 번 올린 것). 다시 보이게 하려면 여기서 지우면 돼요. */
+window.GITHUB_HIDE = ["classroom-booking", "classroom-booking-", "campus-genre-", "portfolio"];
